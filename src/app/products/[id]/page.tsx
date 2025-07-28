@@ -1,8 +1,10 @@
 import { getProductById } from '@/lib/data/products';
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import AddToCartButton from '@/components/AddToCartButton';
 
-export default async function ProductDetailPage({ params: { id } }: { params: { id: string } }) {
+export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const product = await getProductById(id);
   if (!product) return notFound();
 
@@ -10,22 +12,36 @@ export default async function ProductDetailPage({ params: { id } }: { params: { 
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col md:flex-row gap-8">
         <div className="w-full md:w-1/2">
-          <div className="relative w-full h-80 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden flex items-center justify-center">
-            <svg className="w-28 h-28 text-indigo-400 dark:text-indigo-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" strokeWidth="2" fill="white" className="dark:fill-gray-800"/>
-              <circle cx="16" cy="18" r="3" fill="currentColor" opacity="0.3" />
-              <path d="M8 34l9-10a2 2 0 0 1 3 0l8 9 4-4a2 2 0 0 1 3 0l5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-            </svg>
-          </div>
-          {/* 图片缩略图 */}
-          <div className="flex gap-2 mt-4">
-            {[...Array(3)].map((_, idx) => (
-              <div key={idx} className="relative w-16 h-16 rounded overflow-hidden border border-gray-200 dark:border-gray-700 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                <svg className="w-8 h-8 text-indigo-400 dark:text-indigo-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <div className="relative w-full h-80 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+            {product.images && product.images.length > 0 ? (
+              <Image
+                src={product.images[0]}
+                alt={product.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            ) : (
+              <div className="flex items-center justify-center h-full">
+                <svg className="w-28 h-28 text-indigo-400 dark:text-indigo-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                   <rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" strokeWidth="2" fill="white" className="dark:fill-gray-800"/>
                   <circle cx="16" cy="18" r="3" fill="currentColor" opacity="0.3" />
                   <path d="M8 34l9-10a2 2 0 0 1 3 0l8 9 4-4a2 2 0 0 1 3 0l5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
                 </svg>
+              </div>
+            )}
+          </div>
+          {/* 图片缩略图 */}
+          <div className="flex gap-2 mt-4">
+            {product.images && product.images.map((image, idx) => (
+              <div key={idx} className="relative w-16 h-16 rounded overflow-hidden border border-gray-200 dark:border-gray-700">
+                <Image
+                  src={image}
+                  alt={`${product.name} ${idx + 1}`}
+                  fill
+                  className="object-cover cursor-pointer hover:opacity-80 transition-opacity"
+                  sizes="64px"
+                />
               </div>
             ))}
           </div>

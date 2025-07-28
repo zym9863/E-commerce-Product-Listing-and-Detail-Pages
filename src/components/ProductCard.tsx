@@ -1,17 +1,16 @@
 'use client';
 
-
 import Link from 'next/link';
+import Image from 'next/image';
 import { Product } from '@/lib/data/products';
+import { useCart } from '@/context/CartContext';
 
 interface ProductCardProps {
   product: Product;
 }
 
-import { useCart } from '@/context/CartContext';
-
 export default function ProductCard({ product }: ProductCardProps) {
-  const { id, name, price, discountPrice, rating } = product;
+  const { id, name, price, discountPrice, rating, images } = product;
   const { addToCart } = useCart();
 
   // Calculate discount percentage if there's a discount price
@@ -25,13 +24,23 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-1"
     >
       <div className="relative w-full h-64">
-        <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900 rounded-xl">
-          <svg className="w-20 h-20 text-indigo-400 dark:text-indigo-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" strokeWidth="2" fill="white" className="dark:fill-gray-800"/>
-            <circle cx="16" cy="18" r="3" fill="currentColor" opacity="0.3" />
-            <path d="M8 34l9-10a2 2 0 0 1 3 0l8 9 4-4a2 2 0 0 1 3 0l5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-          </svg>
-        </div>
+        {images && images.length > 0 ? (
+          <Image
+            src={images[0]}
+            alt={name}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          />
+        ) : (
+          <div className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900 rounded-xl">
+            <svg className="w-20 h-20 text-indigo-400 dark:text-indigo-500" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="8" width="36" height="32" rx="4" stroke="currentColor" strokeWidth="2" fill="white" className="dark:fill-gray-800"/>
+              <circle cx="16" cy="18" r="3" fill="currentColor" opacity="0.3" />
+              <path d="M8 34l9-10a2 2 0 0 1 3 0l8 9 4-4a2 2 0 0 1 3 0l5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            </svg>
+          </div>
+        )}
         {discountPercentage > 0 && (
           <div className="absolute top-2 right-2 bg-gradient-to-r from-pink-500 to-red-500 text-white text-xs font-bold px-2 py-1 rounded shadow">
             -{discountPercentage}%

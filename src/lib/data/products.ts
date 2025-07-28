@@ -24,8 +24,8 @@ export const products: Product[] = [
     category: '电子产品',
     images: [
       '/images/headphones-1.jpg',
-      '/images/headphones-2.jpg',
-      '/images/headphones-3.jpg',
+      '/images/headphones-1.jpg',
+      '/images/headphones-1.jpg',
     ],
     stock: 50,
     features: [
@@ -47,7 +47,7 @@ export const products: Product[] = [
     category: '电子产品',
     images: [
       '/images/smartwatch-1.jpg',
-      '/images/smartwatch-2.jpg',
+      '/images/smartwatch-1.jpg',
     ],
     stock: 35,
     features: [
@@ -69,8 +69,8 @@ export const products: Product[] = [
     category: '电子产品',
     images: [
       '/images/laptop-1.jpg',
-      '/images/laptop-2.jpg',
-      '/images/laptop-3.jpg',
+      '/images/laptop-1.jpg',
+      '/images/laptop-1.jpg',
     ],
     stock: 20,
     features: [
@@ -92,7 +92,7 @@ export const products: Product[] = [
     category: '智能家居',
     images: [
       '/images/smarthome-1.jpg',
-      '/images/smarthome-2.jpg',
+      '/images/smarthome-1.jpg',
     ],
     stock: 30,
     features: [
@@ -114,7 +114,7 @@ export const products: Product[] = [
     category: '电子产品',
     images: [
       '/images/projector-1.jpg',
-      '/images/projector-2.jpg',
+      '/images/projector-1.jpg',
     ],
     stock: 15,
     features: [
@@ -136,7 +136,7 @@ export const products: Product[] = [
     category: '电子产品',
     images: [
       '/images/speaker-1.jpg',
-      '/images/speaker-2.jpg',
+      '/images/speaker-1.jpg',
     ],
     stock: 60,
     features: [
@@ -158,7 +158,7 @@ export const products: Product[] = [
     category: '个人护理',
     images: [
       '/images/toothbrush-1.jpg',
-      '/images/toothbrush-2.jpg',
+      '/images/toothbrush-1.jpg',
     ],
     stock: 40,
     features: [
@@ -180,7 +180,7 @@ export const products: Product[] = [
     category: '家用电器',
     images: [
       '/images/airpurifier-1.jpg',
-      '/images/airpurifier-2.jpg',
+      '/images/airpurifier-1.jpg',
     ],
     stock: 25,
     features: [
